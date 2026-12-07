@@ -41,7 +41,9 @@ Open a pull request with one new `<name>.toml` and a small `smoke/<name>.cpp`
 workflow builds the oldest and newest version, then compiles and runs the smoke
 test, on Linux, macOS and Windows.
 
-Try it locally: `scripts/check-entries.sh <name>`.
+Try it locally: `scripts/check-entries.sh <name>`. CI also builds `combo/main.cpp`
+against the libraries in `combo/libs.txt` together (`scripts/check-combo.sh`), which
+catches libraries that clash with each other; add yours there if it is widely used.
 
 ## Staying current
 
