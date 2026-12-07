@@ -1,0 +1,7 @@
+description = "Header-only TOML parser and serializer for C++17"
+git = "https://github.com/marzer/tomlplusplus"
+[versions]
+"3.4.0" = "v3.4.0"
+"3.5.1" = "v3.5.1"
+[build]
+include = ["include"]

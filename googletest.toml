@@ -1,0 +1,9 @@
+description = "Google Test, C++ testing framework"
+git = "https://github.com/google/googletest"
+[versions]
+"1.16.0" = "v1.16.0"
+"1.17.0" = "v1.17.0"
+[build]
+sources = ["googletest/src/gtest-all.cc", "googletest/src/gtest_main.cc"]
+include = ["googletest/include", "googletest"]
+std = "c++17"

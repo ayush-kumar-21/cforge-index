@@ -1,0 +1,7 @@
+description = "OpenGL Mathematics, header-only C++ math library"
+git = "https://github.com/g-truc/glm"
+[versions]
+"1.0.1" = "1.0.1"
+"1.0.3" = "1.0.3"
+[build]
+include = ["."]
