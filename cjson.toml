@@ -1,0 +1,9 @@
+description = "Ultralightweight JSON parser in ANSI C"
+git = "https://github.com/DaveGamble/cJSON"
+[versions]
+"1.7.17" = "v1.7.17"
+"1.7.18" = "v1.7.18"
+"1.7.19" = "v1.7.19"
+[build]
+sources = ["cJSON.c"]
+include = ["."]

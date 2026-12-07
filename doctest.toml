@@ -1,0 +1,7 @@
+description = "Single-header C++ testing framework"
+git = "https://github.com/doctest/doctest"
+[versions]
+"2.5.2" = "v2.5.2"
+"2.5.3" = "v2.5.3"
+[build]
+include = ["."]
