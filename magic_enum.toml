@@ -1,0 +1,8 @@
+description = "Static reflection for enums (header-only, C++17)"
+git = "https://github.com/Neargye/magic_enum"
+[versions]
+"0.9.8" = "v0.9.8"
+"0.10.0" = "v0.10.0"
+[build]
+include = ["include"]
+std = "c++17"
