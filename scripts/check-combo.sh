@@ -8,7 +8,8 @@ work=$(mktemp -d)
 cd "$work"
 cforge new combo --lang cpp >/dev/null
 cd combo
-while read -r lib; do [ -z "$lib" ] || cforge add "$lib" >/dev/null; done < "$root/combo/libs.txt"
+# tr: a Windows checkout may give the list CRLF line endings
+while read -r lib; do [ -z "$lib" ] || cforge add "$lib" >/dev/null; done < <(tr -d '\r' < "$root/combo/libs.txt")
 mkdir -p src
 cp "$root/combo/main.cpp" src/main.cpp
 cforge build
