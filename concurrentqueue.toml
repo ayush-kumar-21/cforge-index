@@ -1,0 +1,7 @@
+description = "Lock-free multi-producer multi-consumer queue (header-only)"
+git = "https://github.com/cameron314/concurrentqueue"
+[versions]
+"1.0.4" = "v1.0.4"
+"1.0.5" = "v1.0.5"
+[build]
+include = ["."]
