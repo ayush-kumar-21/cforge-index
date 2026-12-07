@@ -19,7 +19,7 @@ def key(v):
     return tuple(int(x) for x in v.split("."))
 
 def tags(url):
-    out = subprocess.run(["git", "ls-remote", "--tags", "--refs", "--", url], check=True, capture_output=True, text=True,
+    out = subprocess.run(["git", "ls-remote", "--tags", "--refs", "--", url], check=True, capture_output=True, text=True, timeout=60,
                          env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_ALLOW_PROTOCOL": "https"}).stdout
     return [l.split("\t")[1].removeprefix("refs/tags/") for l in out.splitlines() if "\t" in l]
 
