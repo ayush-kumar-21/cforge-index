@@ -19,6 +19,9 @@ permissions:
 jobs:
   update:
     runs-on: ubuntu-latest
+    concurrency:
+      group: update
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
       - name: Add new releases to the index entries
