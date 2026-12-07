@@ -1,0 +1,8 @@
+description = "Simple, small, efficient C++ XML parser"
+git = "https://github.com/leethomason/tinyxml2"
+[versions]
+"10.0.0" = "10.0.0"
+"11.0.0" = "11.0.0"
+[build]
+sources = ["tinyxml2.cpp"]
+include = ["."]

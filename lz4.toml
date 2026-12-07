@@ -1,0 +1,8 @@
+description = "Extremely fast compression"
+git = "https://github.com/lz4/lz4"
+[versions]
+"1.10.0" = "v1.10.0"
+"1.11.1" = "v1.11.1"
+[build]
+sources = ["lib/*.c"]
+include = ["lib"]

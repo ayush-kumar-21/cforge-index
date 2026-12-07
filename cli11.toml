@@ -1,0 +1,7 @@
+description = "Command line parser for C++11 and beyond (header-only)"
+git = "https://github.com/CLIUtils/CLI11"
+[versions]
+"2.6.2" = "v2.6.2"
+"2.7.2" = "v2.7.2"
+[build]
+include = ["include"]
