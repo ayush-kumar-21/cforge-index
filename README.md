@@ -26,6 +26,8 @@ sources = ["src/format.cc", "src/os.cc"]   # `*` inside a name, no `**`
 include = ["include"]
 defines = ["HAVE_UNISTD_H"]                # NAME or NAME=value
 std = "c++17"                              # optional
+public_defines = ["NAME"]                  # optional: -D for the library and for whoever uses it
+requires = { fmt = ">=11, <13" }           # optional: other index libraries it is built against
 ```
 
 Version keys are plain numbers (`1.2.3`); tags are exact git tags; no
