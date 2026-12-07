@@ -1,8 +1,0 @@
-description = "YAML parser and emitter for C++"
-git = "https://github.com/jbeder/yaml-cpp"
-[versions]
-"0.8.0" = "0.8.0"
-[build]
-sources = ["src/*.cpp"]
-include = ["include", "src"]
-std = "c++17"
