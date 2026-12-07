@@ -25,3 +25,6 @@ jobs:
       - name: add each library (newest and oldest version), build it, run its smoke test
         shell: bash
         run: CFORGE_CACHE="$RUNNER_TEMP/cache" scripts/check-entries.sh
+      - name: build one program against many libraries at once
+        shell: bash
+        run: CFORGE_CACHE="$RUNNER_TEMP/cache-combo" scripts/check-combo.sh

@@ -1,0 +1,9 @@
+fmt
+spdlog
+nlohmann_json
+cli11
+zlib
+lz4
+pugixml
+tinyxml2
+cjson
