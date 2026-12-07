@@ -1,0 +1,7 @@
+description = "UTF-8 with C++ in a portable way (header-only)"
+git = "https://github.com/nemtrif/utfcpp"
+[versions]
+"5.0.0" = "v5.0.0"
+"5.0.1" = "v5.0.1"
+[build]
+include = ["source"]
