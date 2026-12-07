@@ -34,10 +34,12 @@ be listed yet.
 
 ## Adding a library
 
-Open a pull request with one new `<name>.toml`. The `check` workflow builds the
-oldest and newest version with a real compiler on Linux and macOS.
+Open a pull request with one new `<name>.toml` and a small `smoke/<name>.cpp`
+(a `main` that uses the library and returns 0 when it works). The `check`
+workflow builds the oldest and newest version, then compiles and runs the smoke
+test, on Linux, macOS and Windows.
 
-Try it locally: `CFORGE_INDEX=$PWD cforge add <name>`.
+Try it locally: `scripts/check-entries.sh <name>`.
 
 ## Staying current
 
