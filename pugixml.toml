@@ -1,0 +1,8 @@
+description = "Light-weight C++ XML processing library"
+git = "https://github.com/zeux/pugixml"
+[versions]
+"1.14" = "v1.14"
+"1.15" = "v1.15"
+[build]
+sources = ["src/pugixml.cpp"]
+include = ["src"]

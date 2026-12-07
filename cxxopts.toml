@@ -1,0 +1,7 @@
+description = "Lightweight C++ command line option parser (header-only)"
+git = "https://github.com/jarro2783/cxxopts"
+[versions]
+"3.2.0" = "v3.2.0"
+"3.3.1" = "v3.3.1"
+[build]
+include = ["include"]
