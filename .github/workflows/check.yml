@@ -1,7 +1,7 @@
 name: check
 
-# Builds the oldest and newest version of every entry with a real compiler, so
-# a wrong recipe or tag cannot land. Runs for every push (pull requests from
+# Builds the oldest and newest version of every entry with a real compiler and
+# runs smoke/<name>.cpp against it, so a wrong recipe or tag cannot land. Runs for every push (pull requests from
 # this repo's branches included).
 on:
   push:
@@ -15,27 +15,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
       - name: Install cforge from its main branch
         run: cargo install --locked --git https://github.com/ayush-kumar-21/cforge-cli cforge
-      - name: add and build each library (newest and oldest version)
+      - name: add each library (newest and oldest version), build it, run its smoke test
         shell: bash
-        run: |
-          set -euo pipefail
-          export CFORGE_INDEX="$PWD" CFORGE_CACHE="$RUNNER_TEMP/cache"
-          for f in *.toml; do
-            name=$(basename "$f" .toml)
-            versions=$(cforge search "$name" | awk -v n="$name" '$1==n{f=1} f&&/^versions:/{sub("versions: ","");print}')
-            for ver in "${versions%%, *}" "${versions##*, }"; do
-              dir="$RUNNER_TEMP/check-$name-$ver"
-              mkdir -p "$dir" && cd "$dir"
-              cforge new check --lang cpp >/dev/null && cd check
-              cforge add "$name@=$ver"
-              cforge sync
-              cd "$GITHUB_WORKSPACE"
-            done
-          done
+        run: CFORGE_CACHE="$RUNNER_TEMP/cache" scripts/check-entries.sh
