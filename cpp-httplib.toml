@@ -1,0 +1,8 @@
+description = "HTTP server and client for C++11 (header-only; built without TLS, so no https)"
+git = "https://github.com/yhirose/cpp-httplib"
+[versions]
+"0.69.0" = "v0.69.0"
+"0.70.0" = "v0.70.0"
+[build]
+include = ["."]
+link_windows = ["ws2_32"]
