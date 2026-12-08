@@ -3,6 +3,7 @@ git = "https://github.com/facebook/zstd"
 [versions]
 "1.5.6" = "v1.5.6"
 "1.5.7" = "v1.5.7"
+"1.6.0" = "v1.6.0"
 [build]
 sources = ["lib/common/*.c", "lib/compress/*.c", "lib/decompress/*.c"]
 include = ["lib"]
