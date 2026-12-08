@@ -1,0 +1,11 @@
+description = "Parsing gigabytes of JSON per second"
+git = "https://github.com/simdjson/simdjson"
+[versions]
+"5.4.0" = "v5.4.0"
+"5.4.1" = "v5.4.1"
+[build]
+sources = ["src/simdjson.cpp"]
+include = ["include", "src"]
+# MinGW crashed in the AVX2 (haswell) parser on Windows; use the next implementation there.
+public_defines_windows = ["SIMDJSON_IMPLEMENTATION_HASWELL=0"]
+std = "c++17"
