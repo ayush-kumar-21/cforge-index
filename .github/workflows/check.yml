@@ -20,8 +20,8 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - uses: dtolnay/rust-toolchain@stable
-      - name: Install cforge from its main branch
-        run: cargo install --locked --git https://github.com/ayush-kumar-21/cforge-cli cforge
+      - name: Install cforge (pinned release; bump when the index needs newer features)
+        run: cargo install --locked --git https://github.com/ayush-kumar-21/cforge-cli --tag v0.2.0 cforge
       - name: add each library (newest and oldest version), build it, run its smoke test
         shell: bash
         run: CFORGE_CACHE="$RUNNER_TEMP/cache" scripts/check-entries.sh
