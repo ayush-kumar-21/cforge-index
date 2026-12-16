@@ -3,5 +3,6 @@ git = "https://github.com/martinus/nanobench"
 [versions]
 "4.5.0" = "v4.5.0"
 "4.6.0" = "v4.6.0"
+"4.7.0" = "v4.7.0"
 [build]
 include = ["src/include"]
