@@ -1,0 +1,7 @@
+description = "Fast hash map and set (header-only)"
+git = "https://github.com/martinus/unordered_dense"
+[versions]
+"5.3.3" = "v5.3.3"
+"5.4.0" = "v5.4.0"
+[build]
+include = ["include"]

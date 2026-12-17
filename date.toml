@@ -1,0 +1,8 @@
+description = "Calendar and date library for chrono (header-only part)"
+git = "https://github.com/HowardHinnant/date"
+[versions]
+"3.0.5" = "v3.0.5"
+"3.0.6" = "v3.0.6"
+[build]
+include = ["include"]
+public_defines_windows = ["HAS_TM_ZONE=0"]
