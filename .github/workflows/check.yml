@@ -4,7 +4,10 @@ name: check
 # runs smoke/<name>.cpp against it, so a wrong recipe or tag cannot land. Runs for every push (pull requests from
 # this repo's branches included).
 on:
+  # push only on main, so a same-repo PR doesn't get two runs per check name
   push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
