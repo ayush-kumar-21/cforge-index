@@ -1,0 +1,8 @@
+description = "Fast DEFLATE, zlib and gzip compression"
+git = "https://github.com/ebiggers/libdeflate"
+[versions]
+"1.26" = "v1.26"
+"1.27" = "v1.27"
+[build]
+sources = ["lib/*.c", "lib/arm/*.c", "lib/x86/*.c"]
+include = ["."]

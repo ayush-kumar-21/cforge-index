@@ -1,0 +1,8 @@
+description = "Task-parallel programming (header-only; 4.x needs a C++20 project)"
+git = "https://github.com/taskflow/taskflow"
+[versions]
+"4.0.0" = "v4.0.0"
+"4.1.0" = "v4.1.0"
+[build]
+include = ["."]
+std = "c++20"

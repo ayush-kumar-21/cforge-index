@@ -1,0 +1,8 @@
+description = "Extremely fast non-cryptographic hash"
+git = "https://github.com/Cyan4973/xxHash"
+[versions]
+"0.8.3" = "v0.8.3"
+"0.8.4" = "v0.8.4"
+[build]
+sources = ["xxhash.c"]
+include = ["."]
