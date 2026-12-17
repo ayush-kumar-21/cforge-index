@@ -5,3 +5,4 @@ git = "https://github.com/HowardHinnant/date"
 "3.0.6" = "v3.0.6"
 [build]
 include = ["include"]
+public_defines_windows = ["HAS_TM_ZONE=0"]

@@ -1,7 +1,0 @@
-description = "Progress bars and spinners (header-only)"
-git = "https://github.com/p-ranav/indicators"
-[versions]
-"2.2" = "v2.2"
-"2.3" = "v2.3"
-[build]
-include = ["include"]
