@@ -3,6 +3,7 @@ git = "https://github.com/google/brotli"
 [versions]
 "1.1.1" = "v1.1.1"
 "1.2.0" = "v1.2.0"
+"1.2.1" = "v1.2.1"
 [build]
 sources = ["c/common/*.c", "c/dec/*.c", "c/enc/*.c"]
 include = ["c/include"]
