@@ -7,3 +7,4 @@ git = "https://github.com/simdjson/simdjson"
 sources = ["singleheader/simdjson.cpp"]
 include = ["singleheader"]
 std = "c++17"
+public_defines_windows = ["SIMDJSON_IMPLEMENTATION_ICELAKE=0"]
