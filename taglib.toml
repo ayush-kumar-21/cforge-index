@@ -1,0 +1,14 @@
+description = "Audio metadata (tags) library for MP3, FLAC, Ogg, MP4 and more; headers are included without the taglib/ prefix"
+git = "https://github.com/taglib/taglib"
+[versions]
+"2.3.1" = "v2.3.1"
+"2.3.2" = "v2.3.2"
+[build]
+sources = ["taglib/*.cpp", "taglib/toolkit/*.cpp", "taglib/ape/*.cpp", "taglib/asf/*.cpp", "taglib/dsdiff/*.cpp", "taglib/dsf/*.cpp", "taglib/flac/*.cpp", "taglib/it/*.cpp", "taglib/matroska/*.cpp", "taglib/matroska/ebml/*.cpp", "taglib/mod/*.cpp", "taglib/mp4/*.cpp", "taglib/mpc/*.cpp", "taglib/mpeg/*.cpp", "taglib/mpeg/id3v1/*.cpp", "taglib/mpeg/id3v2/*.cpp", "taglib/mpeg/id3v2/frames/*.cpp", "taglib/ogg/*.cpp", "taglib/ogg/flac/*.cpp", "taglib/ogg/opus/*.cpp", "taglib/ogg/speex/*.cpp", "taglib/ogg/vorbis/*.cpp", "taglib/riff/*.cpp", "taglib/riff/aiff/*.cpp", "taglib/riff/wav/*.cpp", "taglib/s3m/*.cpp", "taglib/shorten/*.cpp", "taglib/trueaudio/*.cpp", "taglib/wavpack/*.cpp", "taglib/xm/*.cpp"]
+include = [".", "taglib", "taglib/toolkit", "taglib/ape", "taglib/asf", "taglib/dsdiff", "taglib/dsf", "taglib/flac", "taglib/it", "taglib/matroska", "taglib/matroska/ebml", "taglib/mod", "taglib/mp4", "taglib/mpc", "taglib/mpeg", "taglib/mpeg/id3v1", "taglib/mpeg/id3v2", "taglib/mpeg/id3v2/frames", "taglib/ogg", "taglib/ogg/flac", "taglib/ogg/opus", "taglib/ogg/speex", "taglib/ogg/vorbis", "taglib/riff", "taglib/riff/aiff", "taglib/riff/wav", "taglib/s3m", "taglib/shorten", "taglib/trueaudio", "taglib/wavpack", "taglib/xm"]
+defines = ["HAVE_CONFIG_H"]
+public_defines = ["TAGLIB_STATIC"]
+requires = { zlib = "^1.3", utfcpp = "^5.0" }
+generate = { "config.h.cmake" = "config.h", "taglib/taglib_config.h.cmake" = "taglib/taglib_config.h" }
+config = { HAVE_GCC_BYTESWAP = true, HAVE_ZLIB = true, TAGLIB_WITH_APE = true, TAGLIB_WITH_ASF = true, TAGLIB_WITH_DSF = true, TAGLIB_WITH_MATROSKA = true, TAGLIB_WITH_MOD = true, TAGLIB_WITH_MP4 = true, TAGLIB_WITH_RIFF = true, TAGLIB_WITH_SHORTEN = true, TAGLIB_WITH_TRUEAUDIO = true, TAGLIB_WITH_VORBIS = true }
+config_windows = { HAVE_ISO_STRDUP = true }
