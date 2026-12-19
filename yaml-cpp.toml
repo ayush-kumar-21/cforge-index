@@ -1,0 +1,8 @@
+description = "YAML parser and emitter in C++"
+git = "https://github.com/jbeder/yaml-cpp"
+[versions]
+"0.9.0" = "yaml-cpp-0.9.0"
+[build]
+sources = ["src/*.cpp", "src/contrib/*.cpp"]
+include = ["include"]
+public_defines = ["YAML_CPP_STATIC_DEFINE"]
