@@ -1,0 +1,7 @@
+description = "Fast JSON parser/generator for C++ (header-only)"
+git = "https://github.com/Tencent/rapidjson"
+[versions]
+"1.1.0" = "v1.1.0"
+[build]
+include = ["include"]
+patch = [{ file = "include/rapidjson/document.h", find = "GenericStringRef& operator=(const GenericStringRef& rhs) { s = rhs.s; length = rhs.length; }", replace = "GenericStringRef& operator=(const GenericStringRef& rhs) = delete;" }]
