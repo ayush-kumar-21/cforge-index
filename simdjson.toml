@@ -1,0 +1,10 @@
+description = "Gigabytes-per-second JSON parsing"
+git = "https://github.com/simdjson/simdjson"
+[versions]
+"5.4.0" = "v5.4.0"
+"5.4.1" = "v5.4.1"
+[build]
+sources = ["singleheader/simdjson.cpp"]
+include = ["singleheader"]
+std = "c++17"
+public_defines_windows = ["SIMDJSON_IMPLEMENTATION_ICELAKE=0", "SIMDJSON_IMPLEMENTATION_HASWELL=0"]
