@@ -7,6 +7,8 @@ For every index/<name>.toml it lists the tags of the entry's git repository and
 appends the ones that are newer than the entry's newest version and look like
 the entry's own tags (same prefix, plain numbers: no rc, beta, ...). Existing
 rows are never changed or removed, so a release already listed stays as it was.
+A top-level `hold = "4"` stops before that version: for a
+new major the recipe cannot build, which would otherwise keep the update red.
 A recipe ([build]) is not touched: if a new version needs another one, the
 index CI fails on the pull request and a person fixes it.
 """
@@ -16,7 +18,7 @@ MAX_NEW = 10  # per library per run; a long-dormant entry catches up over a few 
 NUM = r"(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*))*"
 
 def key(v):
-    return tuple(int(x) for x in v.split("."))
+    return tuple(int(x) for x in re.split(r"[._]", v))
 
 def tags(url):
     out = subprocess.run(["git", "ls-remote", "--tags", "--refs", "--", url], check=True, capture_output=True, text=True, timeout=60,
@@ -28,8 +30,9 @@ def update(path):
     entry = tomllib.loads(text)
     versions = entry["versions"]
     newest = max(versions, key=key)
-    prefix = versions[newest].removesuffix(newest)
-    if prefix + newest != versions[newest]:
+    sep = "_" if versions[newest].endswith(newest.replace(".", "_")) and "." in newest else "."  # curl-8_24_0
+    prefix = versions[newest].removesuffix(newest.replace(".", sep))
+    if prefix + newest.replace(".", sep) != versions[newest]:
         print(f"{path}: skipped (tag {versions[newest]!r} is not a prefix plus {newest!r})")
         return 0
     remote = tags(entry["git"])
@@ -38,9 +41,11 @@ def update(path):
             print(f"{path}: warning: tag {t!r} of {v} is no longer in the repository")
     new = {}
     for t in remote:
-        m = re.fullmatch(re.escape(prefix) + f"({NUM})", t)
-        if m and key(m[1]) > key(newest) and m[1] not in versions:
-            new[m[1]] = t
+        m = re.fullmatch(re.escape(prefix) + f"({NUM.replace(chr(92) + '.', sep if sep == '_' else chr(92) + '.')})", t)
+        held = "hold" in entry and m and key(m[1]) >= key(entry["hold"])
+        v = m[1].replace("_", ".") if m else None
+        if m and not held and key(v) > key(newest) and v not in versions:
+            new[v] = t
     new = dict(sorted(new.items(), key=lambda kv: key(kv[0]))[-MAX_NEW:])
     if not new:
         return 0

@@ -1,0 +1,10 @@
+description = "TLS and cryptography library in C (3.6 long-term branch)"
+git = "https://github.com/Mbed-TLS/mbedtls"
+hold = "4"   # 4.x has another source layout
+[versions]
+"3.6.7" = "v3.6.7"
+"3.6.8" = "v3.6.8"
+[build]
+sources = ["library/*.c"]
+include = ["include"]
+link_windows = ["bcrypt"]
