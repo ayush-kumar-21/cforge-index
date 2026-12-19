@@ -1,0 +1,9 @@
+description = "Range library for C++ (header-only)"
+git = "https://github.com/ericniebler/range-v3"
+[versions]
+"0.11.0" = "0.11.0"
+"0.12.0" = "0.12.0"
+[build]
+include = ["include"]
+std = "c++17"
+public_defines = ["_LIBCPP_TEMPLATE_VIS="]
