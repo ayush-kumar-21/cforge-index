@@ -1,8 +1,11 @@
 description = "YAML parser and emitter in C++"
 git = "https://github.com/jbeder/yaml-cpp"
 [versions]
+"0.8.0" = "0.8.0"
 "0.9.0" = "yaml-cpp-0.9.0"
 [build]
 sources = ["src/*.cpp", "src/contrib/*.cpp"]
 include = ["include"]
 public_defines = ["YAML_CPP_STATIC_DEFINE"]
+# 0.8.0 uses uint32_t without <cstdint>, which GCC rejects; an extra include is harmless in 0.9.0
+patch = [{ file = "src/emitterutils.cpp", find = "#include <algorithm>", replace = "#include <algorithm>\n#include <cstdint>" }]
