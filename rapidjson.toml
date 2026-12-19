@@ -1,0 +1,6 @@
+description = "Fast JSON parser/generator for C++ (header-only)"
+git = "https://github.com/Tencent/rapidjson"
+[versions]
+"1.1.0" = "v1.1.0"
+[build]
+include = ["include"]
